@@ -1,0 +1,147 @@
+.container {
+  background-color: var(--color-card-bg);
+  border-radius: var(--radius);
+  padding: var(--spacing-lg);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.header {
+  margin-bottom: var(--spacing-lg);
+  text-align: center;
+}
+
+.title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--color-text);
+  margin-bottom: var(--spacing-xs);
+}
+
+.subtitle {
+  font-size: 0.875rem;
+  color: var(--color-text-light);
+  margin: 0;
+}
+
+.svgContainer {
+  background: linear-gradient(135deg, #f8fafc 0%, #ffffff 100%);
+  border-radius: var(--radius);
+  padding: var(--spacing-lg);
+  border: 1px solid var(--color-border);
+  overflow-x: auto;
+}
+
+.svg {
+  width: 100%;
+  height: auto;
+  min-height: 300px;
+  max-height: 400px;
+}
+
+.stateCircle {
+  transition: all var(--transition);
+  cursor: pointer;
+}
+
+.activeState .stateCircle {
+  filter: drop-shadow(0 4px 8px rgba(59, 130, 246, 0.3));
+}
+
+.glow {
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 0.2;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.3;
+    transform: scale(1.05);
+  }
+}
+
+.stateLabel {
+  font-size: 14px;
+  font-weight: 500;
+  pointer-events: none;
+  user-select: none;
+}
+
+.transition {
+  transition: all var(--transition);
+}
+
+.transitionLabel {
+  font-size: 12px;
+  font-weight: 500;
+  fill: #6b7280;
+  pointer-events: none;
+  user-select: none;
+}
+
+.legend {
+  display: flex;
+  justify-content: center;
+  gap: var(--spacing-lg);
+  margin-top: var(--spacing-lg);
+  padding-top: var(--spacing-lg);
+  border-top: 1px solid var(--color-border);
+  flex-wrap: wrap;
+}
+
+.legendItem {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  font-size: 0.875rem;
+  color: var(--color-text-light);
+}
+
+.legendCircle {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid;
+}
+
+.legendCircle.normal {
+  background-color: white;
+  border-color: var(--color-primary);
+}
+
+.legendCircle.accept {
+  background-color: white;
+  border-color: var(--color-success);
+}
+
+.legendCircle.reject {
+  background-color: white;
+  border-color: var(--color-error);
+}
+
+.legendCircle.active {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  box-shadow: 0 0 8px rgba(59, 130, 246, 0.5);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .svgContainer {
+    padding: var(--spacing-sm);
+  }
+
+  .svg {
+    min-height: 250px;
+  }
+
+  .legend {
+    gap: var(--spacing-sm);
+  }
+
+  .legendItem {
+    font-size: 0.75rem;
+  }
+}
